@@ -47,9 +47,9 @@ bridge — there is no Python runtime involved anywhere. Every driver
 was translated by hand from Netmiko's actual source, preserving
 vendor-specific quirks and workarounds, so behavior that hasn't been
 validated against real hardware isn't silently "fixed" along the way.
-It's built for Apple platforms: native `async`/`await`, no Combine,
-and a transport layer on top of SwiftNIO instead of shelling out to a
-system SSH client.
+It's cross-platform — macOS, iOS, iPadOS, Linux, and Windows — built on
+native `async`/`await` (no Combine) and a transport layer on top of
+SwiftNIO instead of shelling out to a system SSH client.
 
 ## Where to next
 
@@ -59,8 +59,9 @@ system SSH client.
 
 ## Requirements at a glance
 
-- Xcode 16+ / Swift 5.9+
-- macOS 14+ or iOS 16+ (library target)
+- Swift 6.1+ (swift-nio / swift-crypto's manifests require it)
+- macOS 14+, iOS 16+, iPadOS 16+, Linux, or Windows (library target)
+- Xcode 16+ if you're on an Apple platform
 - Swift Package Manager
 
 ## More documentation in the repository

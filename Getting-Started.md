@@ -4,8 +4,9 @@ Install the package and make your first connection.
 
 ## Requirements
 
-- Xcode 16+ / Swift 5.9+
-- macOS 14+ (for the library target)
+- Swift 6.1+ (swift-nio / swift-crypto's manifests require it)
+- macOS 14+, iOS 16+, iPadOS 16+, Linux, or Windows (for the library target)
+- Xcode 16+ if you're on an Apple platform
 
 ## Installing
 
