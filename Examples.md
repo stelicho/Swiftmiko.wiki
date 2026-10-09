@@ -6,8 +6,22 @@ into Swift. `readSecurely(_:)` below is a stand-in for however your
 program prompts for credentials — don't hardcode real passwords. This
 page is a curated subset; see
 [`EXAMPLES.md`](https://github.com/stelicho/Swiftmiko/blob/main/EXAMPLES.md)
-in the repository root for the complete, continuously updated set,
-plus the runnable SwiftUI apps under `Examples/`.
+in the repository root for the complete, continuously updated set.
+
+For complete, runnable programs rather than snippets, see the
+`Examples/` directory in the repository: several small SwiftUI apps
+(a VLAN viewer, an enable-mode demo, a running-config fetcher, a
+multi-vendor command runner, a generic Linux SSH demo, a Ubiquiti
+command runner, and an Open vSwitch topology browser), plus three
+standalone Swift packages that aren't SwiftUI apps —
+[`CommandRunnerWebDemo`](https://github.com/stelicho/Swiftmiko/tree/main/Examples/CommandRunnerWebDemo)
+(a Vapor-based browser UI),
+[`CommandRunnerTerminalDemo`](https://github.com/stelicho/Swiftmiko/tree/main/Examples/CommandRunnerTerminalDemo)
+(a plain terminal version of the same idea — the one example that
+builds and runs on Linux and Windows too, not just macOS), and
+[`CLIToolsDemo`](https://github.com/stelicho/Swiftmiko/tree/main/Examples/CLIToolsDemo)
+(a walkthrough of the command-line tools built into the main
+package).
 
 ## Contents
 

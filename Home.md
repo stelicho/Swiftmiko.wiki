@@ -55,7 +55,7 @@ SwiftNIO instead of shelling out to a system SSH client.
 
 - **[[Getting Started]]** — install the package, meet `ConnectionProfile`, and make your first connection.
 - **[[API Reference]]** — `ConnectionProfile`, `AuthMethod`, `SSHDispatcher`, `BaseConnection`, and error handling.
-- **[[Examples]]** — enable mode, config changes, SSH keys, session logging, SCP, autodetection, and terminal servers.
+- **[[Examples]]** — enable mode, config changes, SSH keys, session logging, SCP, autodetection, terminal servers, and the runnable example apps under `Examples/` (SwiftUI apps, plus a couple of standalone packages that also run on Linux and Windows).
 
 ## Requirements at a glance
 
