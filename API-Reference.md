@@ -35,7 +35,9 @@ authenticate to a device. Defined in `Sources/BaseConnection.swift`.
 | `readTimeout` | `TimeInterval` | `30` | Default per-read timeout; individual slow commands can override it via `sendCommand(readTimeout:)`. |
 | `sessionTimeout` | `TimeInterval` | `60` | |
 | `fastCli` | `Bool` | `true` | |
-| `strictHostKeyChecking` | `Bool` | `false` | |
+| `strictHostKeyChecking` | `Bool` | `false` | `false` accepts any host key unconditionally (lab/dev-friendly default). `true` verifies against `knownHostsPath` via `KnownHostsValidatingDelegate` — see `Sources/KnownHosts.swift`. |
+| `knownHostsPath` | `String?` | `nil` | known_hosts file consulted when `strictHostKeyChecking` is `true`. `nil` defaults to `~/.ssh/known_hosts`. |
+| `hostKeyPolicy` | `HostKeyPolicy` | `.rejectUnknown` | Governs only hosts with **no** existing known_hosts entry — `.rejectUnknown` refuses them, `.autoAdd` trusts-on-first-use. A host that *does* have an entry is always rejected if the presented key doesn't match it, regardless of this setting. |
 | `allowAutoChange` | `Bool` | `false` | |
 | `keepaliveInterval` | `Int` | `0` | |
 | `returnCharacter` | `String` | `"\n"` | Appended when writing commands. |
@@ -268,8 +270,9 @@ await connection.disconnect()
 `CiscoBaseConnection` (`Sources/CiscoBaseConnection.swift`) adds
 `saveConfig()`, and overrides
 `enterEnableMode`/`exitEnableMode`/`exitConfigMode` for the Cisco
-family. Junos-style `commit()` is not yet ported for Cisco XR /
-Juniper Junos / Palo Alto — check
+family. Commit-based platforms — Cisco XR (`CiscoXrBase`), Juniper
+Junos (`JuniperSSH`), and Palo Alto PAN-OS (`PaloAltoPanosBase`) — each
+declare their own `commit()` instead of using `saveConfig()`; check
 [`PLATFORMS.md`](https://github.com/stelicho/Swiftmiko/blob/main/PLATFORMS.md)
 before relying on a given driver's surface beyond the `BaseConnection`
 contract.

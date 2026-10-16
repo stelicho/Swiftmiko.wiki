@@ -36,7 +36,7 @@ package).
 - [Secure Copy](#secure-copy)
 - [Auto-detecting the device type](#auto-detecting-the-device-type)
 - [Terminal server and redispatch](#terminal-server-and-redispatch)
-- [A note on structured output](#a-note-on-structured-output)
+- [Structured output with TextFSM](#structured-output-with-textfsm)
 
 ## Simple connection
 
@@ -318,8 +318,29 @@ first hop has no real CLI to prepare a session against, connect with
 a real vendor driver, then redispatch once you've reached something
 with an actual CLI.
 
-## A note on structured output
+## Structured output with TextFSM
 
-Netmiko's `use_textfsm`/`use_genie`/`use_ttp` parsers have no Swift
-equivalent yet. `sendCommand` always returns a plain `String`; parsing
-that into structured data is currently left to the caller.
+`sendCommand` itself always returns a plain `String`, but
+`Sources/TextFSM/` is a full native Swift port of Google's textfsm —
+it runs real, unmodified
+[ntc-templates](https://github.com/networktocode/ntc-templates) files
+directly, no Python involved:
+
+```swift
+let templateText = try String(
+    contentsOfFile: "/path/to/ntc-templates/cisco_ios_show_version.textfsm"
+)
+let template = try TextFSMTemplate(templateString: templateText)
+let rows = try template.parseTextToDicts(rawOutput)
+// rows: [[String: Any]] — List-typed values come back as [String] or
+// [[String: String]], matching real textfsm's own mixed-type rows.
+```
+
+See [`EXAMPLES.md`](https://github.com/stelicho/Swiftmiko/blob/main/EXAMPLES.md#structured-output-with-textfsm)
+in the repository root for the full example, including the
+`TextFSMParserAdapter` hook (`Sources/Utilities.swift`) that only
+supports an explicit `template:` file path so far — `platform`/`command`
+→ template auto-selection (ntc-templates' own `index` file) isn't
+wired up yet. Genie and TTP have no native Swift implementation — see
+[`COMMON_ISSUES.md`](https://github.com/stelicho/Swiftmiko/blob/main/COMMON_ISSUES.md)
+for why.
