@@ -338,9 +338,21 @@ let rows = try template.parseTextToDicts(rawOutput)
 
 See [`EXAMPLES.md`](https://github.com/stelicho/Swiftmiko/blob/main/EXAMPLES.md#structured-output-with-textfsm)
 in the repository root for the full example, including the
-`TextFSMParserAdapter` hook (`Sources/Utilities.swift`) that only
-supports an explicit `template:` file path so far — `platform`/`command`
-→ template auto-selection (ntc-templates' own `index` file) isn't
-wired up yet. Genie and TTP have no native Swift implementation — see
+`TextFSMParserAdapter` hook (`Sources/Utilities.swift`) — omitting
+`template:` and passing `platform`/`command` instead now auto-selects
+the template from ntc-templates' own `index` file, the same
+first-match-wins-in-file-order lookup Netmiko's `CliTable` uses.
+
+`Sources/TTP/` also has a core-subset native port of `ttp` (Template
+Text Parser): `<group>` tags (nested, with the trailing-`*`
+list-output marker) and `{{ variable }}` / `{{ variable | FORMATTER }}`
+extraction (`ORPHRASE`, `DIGIT`, `WORD`, `IP`), wired into the same
+kind of adapter hook via `NativeTTPParser()`. Macros, outputs/savers,
+lookup tables, and Jinja2-style templating aren't implemented — no
+honest Swift equivalent for macros in particular.
+
+**Genie** has no native Swift implementation — every pyATS/Genie
+parser is a hand-written Python class with no generic template engine
+to port in the first place. See
 [`COMMON_ISSUES.md`](https://github.com/stelicho/Swiftmiko/blob/main/COMMON_ISSUES.md)
-for why.
+for the full rundown.
