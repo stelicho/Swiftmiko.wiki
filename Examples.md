@@ -10,9 +10,14 @@ in the repository root for the complete, continuously updated set.
 
 For complete, runnable programs rather than snippets, see the
 `Examples/` directory in the repository: several small SwiftUI apps
-(a VLAN viewer, an enable-mode demo, a running-config fetcher, a
-multi-vendor command runner, a generic Linux SSH demo, a Ubiquiti
-command runner, and an Open vSwitch topology browser), plus three
+(a VLAN viewer and its iPhone/iPad sibling, an enable-mode demo, a
+running-config fetcher, a multi-vendor command runner and its
+iPhone/iPad sibling, a generic Linux SSH demo, a Ubiquiti command
+runner, an Open vSwitch topology browser, a Nokia SR Linux command
+runner for containerlab/Docker testing, plus single-feature demos for
+Telnet, SCP file transfer, and SNMP autodetection — SNMP's demo
+includes a minimal real UDP+BER transport, since the core library
+ships only the autodetection logic, not a wire client), plus three
 standalone Swift packages that aren't SwiftUI apps —
 [`CommandRunnerWebDemo`](https://github.com/stelicho/Swiftmiko/tree/main/Examples/CommandRunnerWebDemo)
 (a Vapor-based browser UI),
